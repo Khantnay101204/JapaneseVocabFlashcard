@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimalist Nihongo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Klee+One:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">
+      🌓
+    </button>
+
+    <div class="app-container">
+      <!-- Menu Screen -->
+      <div id="menu-screen" class="screen">
+        <h1>Flashcards</h1>
+
+        <div class="upload-container">
+          <label for="csv-upload" class="upload-label"> Upload CSV </label>
+          <input type="file" id="csv-upload" accept=".csv" class="hidden" />
+          <p id="upload-status" class="status-text">Waiting for file...</p>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-start-kanji" onclick="startRound('kanji')" disabled>
+            Kanji
+          </button>
+          <button id="btn-start-vocab" onclick="startRound('vocab')" disabled>
+            Vocab
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcard Screen -->
+      <div id="card-screen" class="screen hidden">
+        <div class="stats">Remaining: <span id="cards-left">0</span></div>
+
+        <div class="flashcard">
+          <div id="card-front" class="card-section text-large"></div>
+          <hr id="card-divider" class="hidden" />
+          <div id="card-back" class="card-section hidden"></div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-show" onclick="revealAnswer()">Show Answer</button>
+          <div id="eval-buttons" class="hidden">
+            <button id="btn-incorrect" onclick="handleAnswer(false)">
+              Incorrect
+            </button>
+            <button id="btn-correct" onclick="handleAnswer(true)">
+              Correct
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Modal -->
+      <div id="review-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <h3>Review Time</h3>
+          <p>You have incorrect cards to review.</p>
+          <button onclick="startReviewRound()" class="primary-btn">
+            Continue
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion Screen -->
+      <div id="complete-screen" class="screen hidden">
+        <h2>Session Complete</h2>
+        <p class="status-text">First-attempt mistakes:</p>
+        <div id="mistakes-list" class="mistakes-container"></div>
+        <button onclick="returnToMenu()">Back to Menu</button>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
